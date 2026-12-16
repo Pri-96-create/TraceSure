@@ -117,3 +117,30 @@ https://github.com/Pri-96-create/TraceSure
 ## License
 
 This project is developed for educational purposes.
+
+
+## Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Products
+![Products](screenshots/products.png)
+
+### Batches
+![Batches](screenshots/batches.png)
+
+### Shipments
+![Shipments](screenshots/shipments.png)
+
+### QR Scanner
+![QR Scanner](screenshots/qr-scanner.png)
+
+### Recalls
+![Recalls](screenshots/recalls.png)
+
+### Users
+![Users](screenshots/users.png)
+
+### Settings
+![Settings](screenshots/settings.png)
