@@ -1335,3 +1335,241 @@ button, input, select, textarea {
     text-align: left;
   }
 }
+
+
+/* TRACESURE LOGIN PAGE */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 18px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(65, 105, 225, 0.22), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(118, 85, 220, 0.20), transparent 30%),
+    linear-gradient(135deg, #080e1d, #101a32 55%, #0b1020);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 42px 40px 32px;
+  background: rgba(17, 26, 45, 0.96);
+  border: 1px solid #2a3b5c;
+  border-radius: 22px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+  text-align: center;
+}
+
+.login-icon {
+  width: 66px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 17px;
+  border-radius: 19px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #3978f6, #7655ed);
+  box-shadow: 0 10px 28px rgba(76, 105, 225, 0.3);
+}
+
+.login-card > h1 {
+  color: #ffffff;
+  font-size: 31px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.login-subtitle {
+  margin-top: 8px;
+  color: #91a2c1;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.login-card > h2 {
+  margin-top: 34px;
+  color: #f4f7ff;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.login-description {
+  margin-top: 8px;
+  margin-bottom: 27px;
+  color: #9baac2;
+  font-size: 13px;
+}
+
+.login-card form {
+  text-align: left;
+}
+
+.login-card form label {
+  display: block;
+  margin: 18px 0 9px;
+  color: #d5def0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-input {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid #344563;
+  border-radius: 10px;
+  background: #0c1426;
+  color: #829dff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-input:focus-within {
+  border-color: #7895ff;
+  box-shadow: 0 0 0 3px rgba(96, 126, 232, 0.15);
+}
+
+.login-input svg {
+  flex-shrink: 0;
+}
+
+.login-input input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #f1f5f9;
+  font-size: 13px;
+}
+
+.login-input input::placeholder {
+  color: #71809b;
+}
+
+.login-card form button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #4169e1, #7655dc);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-card form button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+  box-shadow: 0 9px 24px rgba(75, 105, 225, 0.28);
+}
+
+.login-card form button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.login-error {
+  margin-top: 15px;
+  padding: 10px 12px;
+  border: 1px solid #853b4c;
+  border-radius: 8px;
+  background: #4a202b;
+  color: #ff9aa8;
+  font-size: 12px;
+  text-align: center;
+}
+
+.login-footer {
+  margin-top: 25px;
+  padding-top: 19px;
+  border-top: 1px solid #263650;
+  color: #71809b;
+  font-size: 11px;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 34px 23px 27px;
+    border-radius: 18px;
+  }
+
+  .login-card > h1 {
+    font-size: 28px;
+  }
+
+  .login-card > h2 {
+    font-size: 21px;
+  }
+}
+
+
+/* TOP USER HEADER */
+
+.user-header {
+  margin-left: 255px;
+  width: calc(100% - 255px);
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 14px 42px;
+  background: #10172a;
+  border-bottom: 1px solid #222d45;
+  color: #aebbd2;
+  font-size: 14px;
+}
+
+.user-header span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.user-header strong {
+  color: #f1f5f9;
+  font-weight: 700;
+}
+
+.user-header button {
+  padding: 9px 17px;
+  border: 1px solid #40598a;
+  border-radius: 8px;
+  background: #1b2d4e;
+  color: #bcd0ff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.user-header button:hover {
+  background: linear-gradient(110deg, #4169e1, #7655dc);
+  border-color: transparent;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(65, 105, 225, 0.22);
+}
+
+@media (max-width: 700px) {
+  .user-header {
+    margin-left: 75px;
+    width: calc(100% - 75px);
+    padding: 13px 15px;
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .user-header button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

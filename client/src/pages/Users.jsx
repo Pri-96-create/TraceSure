@@ -13,6 +13,12 @@ function Users() {
   const [message, setMessage] = useState("");
   const [search, setSearch] = useState("");
 
+  const currentUser = JSON.parse(
+    sessionStorage.getItem("user") || "{}"
+  );
+
+  const isAdmin = currentUser.role === "Admin";
+
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -82,59 +88,67 @@ function Users() {
         </div>
       </div>
 
-      <section className="recent-section">
-        <div className="product-section-title">
-          <div>
-            <h2><UserPlus size={20} /> Add New User</h2>
-            <p>Create a new TraceSure user account.</p>
+      {isAdmin && (
+        <section className="recent-section">
+          <div className="product-section-title">
+            <div>
+              <h2><UserPlus size={20} /> Add New User</h2>
+              <p>Create a new TraceSure user account.</p>
+            </div>
           </div>
-        </div>
 
-        <form className="product-form" onSubmit={handleSubmit}>
-          <input
-            name="name"
-            placeholder="Full Name"
-            value={form.name}
-            onChange={handleChange}
-            required
-          />
+          <form className="product-form" onSubmit={handleSubmit}>
+            <input
+              name="name"
+              placeholder="Full Name"
+              value={form.name}
+              onChange={handleChange}
+              required
+            />
 
-          <input
-            type="email"
-            name="email"
-            placeholder="Email Address"
-            value={form.email}
-            onChange={handleChange}
-            required
-          />
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              value={form.email}
+              onChange={handleChange}
+              required
+            />
 
-          <input
-            type="password"
-            name="password"
-            placeholder="Password (minimum 6 characters)"
-            value={form.password}
-            onChange={handleChange}
-            minLength="6"
-            required
-          />
+            <input
+              type="password"
+              name="password"
+              placeholder="Password (minimum 6 characters)"
+              value={form.password}
+              onChange={handleChange}
+              minLength="6"
+              required
+            />
 
-          <select
-            name="role"
-            value={form.role}
-            onChange={handleChange}
-          >
-            <option value="Staff">Staff</option>
-            <option value="Manager">Manager</option>
-            <option value="Admin">Admin</option>
-          </select>
+            <select
+              name="role"
+              value={form.role}
+              onChange={handleChange}
+            >
+              <option value="Staff">Staff</option>
+              <option value="Manager">Manager</option>
+              <option value="Admin">Admin</option>
+            </select>
 
-          <button type="submit">
-            <UserPlus size={17} /> Create User
-          </button>
-        </form>
+            <button type="submit">
+              <UserPlus size={17} /> Create User
+            </button>
+          </form>
 
-        {message && <p className="product-message">{message}</p>}
-      </section>
+          {message && <p className="product-message">{message}</p>}
+        </section>
+      )}
+
+      {!isAdmin && (
+        <section className="recent-section">
+          <p>Only Admin users can create new accounts.</p>
+        </section>
+      )}
 
       <section className="recent-section">
         <div className="product-list-header">
