@@ -21,9 +21,15 @@ const authMiddleware = require("./middleware/authMiddleware");
 const app = express();
 
 // CORS configuration
+
+// CORS configuration
 app.use(cors({
-  origin: "http://localhost:5173"
+  origin: [
+    "http://localhost:5173",
+    "https://trace-sure-4kyae9yi5-priya-a3c6.vercel.app"
+  ]
 }));
+
 
 // Parse JSON request data
 app.use(express.json());
