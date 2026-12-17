@@ -144,3 +144,40 @@ This project is developed for educational purposes.
 
 ### Settings
 ![Settings](screenshots/settings.png)
+## CodeZero AI Development Activities
+
+CodeZero AI IDE was used during the development of TraceSure to understand the project architecture, review backend code, improve API validation, and identify potential errors.
+
+### Activity 1: Project Architecture Analysis
+- Used CodeZero to analyze the MERN project architecture.
+- Reviewed frontend pages, backend API routes, MongoDB models, and data flow.
+- Independently verified the route and model files in VS Code.
+- Outcome: Gained a clear understanding of the complete application structure.
+
+### Activity 2: Batch Quantity Validation
+- Used CodeZero to implement strict batch quantity validation.
+- Updated `server/routes/batchRoutes.js`.
+- Verified that decimal quantities are rejected through the application.
+- Outcome: Only positive integer quantities are accepted by the backend.
+
+### Activity 3: Duplicate Record Handling
+- Used CodeZero to implement MongoDB duplicate-key error handling.
+- Updated batch and shipment API routes.
+- Tested duplicate batch and shipment numbers.
+- Outcome: Duplicate records return clear error messages with HTTP 409 status.
+
+### Activity 4: ObjectId and Date Validation
+- Used CodeZero to implement explicit MongoDB ObjectId and date validation.
+- Updated `server/routes/batchRoutes.js` and `server/routes/shipmentRoutes.js`.
+- Tested invalid IDs, missing records, invalid dates, and incorrect date order using Postman.
+- Outcome: Invalid requests return appropriate error responses.
+
+### Independent Verification and Testing
+- Independently reviewed the generated code changes.
+- Tested API validation using Postman.
+- Checked backend JavaScript syntax using Node.js.
+- Ran the React production build successfully.
+- Verified changes using Git and pushed them to GitHub.
+
+### AI Development Experience
+CodeZero helped accelerate code analysis, identify validation issues, and implement improvements. The generated changes were reviewed and tested independently before being committed to GitHub.
