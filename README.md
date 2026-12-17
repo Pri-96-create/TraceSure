@@ -4,6 +4,12 @@ TraceSure is a MERN Stack web application designed to track products throughout 
 
 The application includes JWT-based authentication and role-based user creation permissions to support secure system access.
 
+## Live Demo
+
+**Live Website:** https://trace-sure-4kyae9yi5-priya-a3c6.vercel.app/
+
+**Backend API:** https://tracesure-api.onrender.com
+
 ## Features
 
 - Dashboard with system statistics
