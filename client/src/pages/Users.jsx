@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 import {
   Users as UsersIcon,
   UserPlus,
@@ -22,7 +22,7 @@ function Users() {
 
   const fetchUsers = async () => {
     try {
-      const response = await axios.get("http://localhost:5000/api/users");
+      const response = await api.get("/users");
       setUsers(response.data);
     } catch (error) {
       setMessage("Unable to load users.");
@@ -41,7 +41,7 @@ function Users() {
     e.preventDefault();
 
     try {
-      await axios.post("http://localhost:5000/api/users", form);
+      await api.post("/users", form);
 
       setMessage("User created successfully!");
 

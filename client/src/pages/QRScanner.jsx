@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 import { Html5QrcodeScanner } from "html5-qrcode";
 import {
   QrCode,
@@ -18,7 +18,7 @@ function QRScanner() {
   const [scanResult, setScanResult] = useState("");
 
   useEffect(() => {
-    axios.get("http://localhost:5000/api/batches")
+    api.get("/batches")
       .then((response) => setBatches(response.data))
       .catch(() => setMessage("Unable to load batches."));
   }, []);
@@ -30,9 +30,7 @@ function QRScanner() {
     }
 
     try {
-      const response = await axios.get(
-        `http://localhost:5000/api/qr/${selectedBatch}`
-      );
+      const response = await api.get(`/qr/${selectedBatch}`);
 
       setQrCode(response.data.qrCode);
       setMessage("QR Code generated successfully!");

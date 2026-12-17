@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 import { Boxes, Plus, Search, Package } from "lucide-react";
 
 function Batches() {
@@ -21,8 +21,8 @@ function Batches() {
   const fetchData = async () => {
     try {
       const [batchResponse, productResponse] = await Promise.all([
-        axios.get("http://localhost:5000/api/batches"),
-        axios.get("http://localhost:5000/api/products")
+        api.get("/batches"),
+        api.get("/products")
       ]);
 
       setBatches(batchResponse.data);
@@ -44,7 +44,7 @@ function Batches() {
     e.preventDefault();
 
     try {
-      await axios.post("http://localhost:5000/api/batches", {
+      await api.post("/batches",  {
         ...form,
         quantity: Number(form.quantity)
       });

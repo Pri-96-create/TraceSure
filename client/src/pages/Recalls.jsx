@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 import {
   AlertTriangle,
   Plus,
@@ -26,8 +26,8 @@ function Recalls() {
   const fetchData = async () => {
     try {
       const [recallRes, batchRes] = await Promise.all([
-        axios.get("http://localhost:5000/api/recalls"),
-        axios.get("http://localhost:5000/api/batches")
+        api.get("/recalls"),
+        api.get("/batches")
       ]);
 
       setRecalls(recallRes.data);
@@ -49,7 +49,7 @@ function Recalls() {
     e.preventDefault();
 
     try {
-      await axios.post("http://localhost:5000/api/recalls", form);
+      await api.post("/recalls", form);
 
       setMessage("Product recall initiated successfully!");
 

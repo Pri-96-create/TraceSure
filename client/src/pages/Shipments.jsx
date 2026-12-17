@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 import {
   Truck,
   Plus,
@@ -29,8 +29,8 @@ function Shipments() {
   const fetchData = async () => {
     try {
       const [shipmentRes, batchRes] = await Promise.all([
-        axios.get("http://localhost:5000/api/shipments"),
-        axios.get("http://localhost:5000/api/batches")
+        api.get("/shipments"),
+        api.get("/batches")
       ]);
 
       setShipments(shipmentRes.data);
@@ -52,7 +52,7 @@ function Shipments() {
     e.preventDefault();
 
     try {
-      await axios.post("http://localhost:5000/api/shipments", form);
+      await api.post("/shipments", form);
 
       setMessage("Shipment created successfully!");
 
@@ -168,7 +168,7 @@ function Shipments() {
               name="expectedDelivery"
               value={form.expectedDelivery}
               onChange={handleChange}
-              required
+            required
             />
           </label>
 

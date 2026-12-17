@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 import { Package, Plus, Boxes, Search } from "lucide-react";
 
 function Products() {
@@ -18,7 +18,7 @@ function Products() {
 
   const fetchProducts = async () => {
     try {
-      const response = await axios.get("http://localhost:5000/api/products");
+      const response = await api.get("/products");
       setProducts(response.data);
     } catch (error) {
       setMessage("Unable to load products.");
@@ -37,7 +37,7 @@ function Products() {
     e.preventDefault();
 
     try {
-      await axios.post("http://localhost:5000/api/products", form);
+      await api.post("/products", form);
       setMessage("Product added successfully!");
 
       setForm({

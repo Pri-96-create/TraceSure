@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 import {
   Package,
   Boxes,
@@ -24,10 +24,10 @@ function Dashboard() {
       try {
         const [products, batches, shipments, recalls] =
           await Promise.all([
-            axios.get("http://localhost:5000/api/products"),
-            axios.get("http://localhost:5000/api/batches"),
-            axios.get("http://localhost:5000/api/shipments"),
-            axios.get("http://localhost:5000/api/recalls")
+            api.get("/products"),
+            api.get("/batches"),
+            api.get("/shipments"),
+            api.get("/recalls")
           ]);
 
         setStats({
