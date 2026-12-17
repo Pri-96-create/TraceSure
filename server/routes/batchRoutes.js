@@ -1,6 +1,7 @@
 
 const express = require("express");
 const router = express.Router();
+const mongoose = require("mongoose");
 
 const Batch = require("../models/Batch");
 const Product = require("../models/Product");
@@ -33,15 +34,38 @@ router.post("/", async (req, res) => {
       status
     } = req.body;
 
-    if (Number(quantity) <= 0) {
+    if (
+      typeof quantity !== "number" ||
+      !Number.isFinite(quantity) ||
+      !Number.isInteger(quantity) ||
+      quantity <= 0
+    ) {
       return res.status(400).json({
-        message: "Quantity must be greater than zero"
+        message: "Quantity must be a positive integer"
       });
     }
 
-    if (new Date(expiryDate) <= new Date(manufacturingDate)) {
+    const manufacturing = new Date(manufacturingDate);
+    const expiry = new Date(expiryDate);
+
+    if (
+      Number.isNaN(manufacturing.getTime()) ||
+      Number.isNaN(expiry.getTime())
+    ) {
+      return res.status(400).json({
+        message: "Invalid manufacturing or expiry date"
+      });
+    }
+
+    if (expiry <= manufacturing) {
       return res.status(400).json({
         message: "Expiry date must be after manufacturing date"
+      });
+    }
+
+    if (!mongoose.isValidObjectId(product)) {
+      return res.status(400).json({
+        message: "Invalid product ID"
       });
     }
 
@@ -73,6 +97,11 @@ router.post("/", async (req, res) => {
     });
 
   } catch (error) {
+    if (error && error.code === 11000) {
+      return res.status(409).json({
+        message: "Batch number already exists"
+      });
+    }
     res.status(400).json({ message: error.message });
   }
 });
