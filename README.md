@@ -1,16 +1,21 @@
 # TraceSure – Product Traceability & Recall Management System
 
-TraceSure is a MERN Stack web application designed to track products throughout their lifecycle, manage product batches and shipments, generate QR codes, and handle product recalls.
+TraceSure is a MERN Stack web application designed to track products throughout their lifecycle, manage product batches and shipments, generate and scan QR codes, and handle product recalls.
+
+The application includes JWT-based authentication and role-based user creation permissions to support secure system access.
 
 ## Features
 
-- Dashboard with live statistics
+- Dashboard with system statistics
 - Product Management
 - Batch Management
 - Shipment Tracking
 - QR Code Generation and Scanning
 - Product Recall Management
+- JWT-based Login Authentication
+- Protected Backend API Routes
 - User Management
+- Admin-only User Creation
 - Settings and System Information
 
 ## Technology Stack
@@ -28,6 +33,34 @@ TraceSure is a MERN Stack web application designed to track products throughout 
 - Express.js
 - MongoDB
 - Mongoose
+- JSON Web Token (JWT)
+- bcryptjs
+
+## User Roles
+
+TraceSure supports three user roles:
+
+| Role | Permissions |
+|---|---|
+| Admin | View users and create new user accounts |
+| Manager | View registered users |
+| Staff | View registered users |
+
+Only Admin users can create new accounts. This permission is enforced by backend middleware as well as the frontend interface.
+
+All authenticated users can access the protected application APIs.
+
+## Demo Login Credentials
+
+Use the following credentials to explore the application:
+
+| Field | Demo Account |
+|---|---|
+| Email | demo@tracesure.com |
+| Password | Demo@123 |
+| Role | Staff |
+
+**Note:** This is a demonstration account intended for project evaluation.
 
 ## Project Structure
 
@@ -36,13 +69,21 @@ TraceSure/
 ├── client/
 │   ├── src/
 │   │   ├── components/
-│   │   └── pages/
+│   │   ├── pages/
+│   │   ├── api.js
+│   │   └── App.jsx
 │   └── package.json
+│
 ├── server/
 │   ├── config/
+│   ├── middleware/
+│   │   ├── authMiddleware.js
+│   │   └── adminMiddleware.js
 │   ├── models/
 │   ├── routes/
+│   ├── .env
 │   └── server.js
+│
 └── README.md
 ```
 
@@ -62,12 +103,15 @@ cd server
 npm install
 ```
 
-Create a `.env` file inside the server folder:
+Create a `.env` file inside the `server` folder:
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_random_secret
 ```
+
+Replace the placeholder values with your own MongoDB connection string and a secure random JWT secret.
 
 Start the backend:
 
@@ -77,7 +121,7 @@ npm run dev
 
 ### 3. Frontend Setup
 
-Open another terminal:
+Open another terminal from the project root:
 
 ```bash
 cd client
@@ -85,7 +129,7 @@ npm install
 npm run dev
 ```
 
-Open the application at:
+Open the application in your browser:
 
 http://localhost:5173
 
@@ -99,25 +143,24 @@ http://localhost:5173
 | Shipments | Monitors product movement |
 | QR Scanner | Generates and scans QR codes |
 | Recalls | Manages product recalls |
-| Users | Manages system users |
+| Users | Manages system users and roles |
 | Settings | Displays application information |
+
+## Authentication and Security
+
+- JWT-based user authentication.
+- Password hashing using bcryptjs.
+- Protected backend API routes.
+- Token verification using authentication middleware.
+- Admin-only user creation enforced through backend middleware.
+- Passwords are excluded from user-list API responses.
+- Environment variables are used for sensitive configuration.
 
 ## Database
 
 MongoDB Atlas is used to store product, batch, shipment, recall, and user information.
 
-## Developer
-
-Priyanka M
-
-## Repository
-
-https://github.com/Pri-96-create/TraceSure
-
-## License
-
-This project is developed for educational purposes.
-
+Mongoose is used for database modelling and interaction.
 
 ## Application Screenshots
 
@@ -144,6 +187,7 @@ This project is developed for educational purposes.
 
 ### Settings
 ![Settings](screenshots/settings.png)
+
 ## CodeZero AI Development Activities
 
 CodeZero AI IDE was used during the development of TraceSure to understand the project architecture, review backend code, improve API validation, and identify potential errors.
@@ -180,12 +224,10 @@ CodeZero AI IDE was used during the development of TraceSure to understand the p
 - Verified changes using Git and pushed them to GitHub.
 
 ### AI Development Experience
+
 CodeZero helped accelerate code analysis, identify validation issues, and implement improvements. The generated changes were reviewed and tested independently before being committed to GitHub.
 
-
 ### CodeZero Development Evidence
-
-The following screenshots document the AI-assisted development activities performed using CodeZero AI IDE.
 
 #### 1. Project Architecture Analysis
 ![CodeZero Architecture](screenshots/codezero-architecture.png)
@@ -201,3 +243,15 @@ The following screenshots document the AI-assisted development activities perfor
 
 #### 5. ObjectId and Date Validation
 ![CodeZero ObjectId and Date Validation](screenshots/codezero-objectid-date.png)
+
+## Developer
+
+Priyanka M
+
+## Repository
+
+https://github.com/Pri-96-create/TraceSure
+
+## License
+
+This project is developed for educational purposes.
