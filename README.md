@@ -181,3 +181,23 @@ CodeZero AI IDE was used during the development of TraceSure to understand the p
 
 ### AI Development Experience
 CodeZero helped accelerate code analysis, identify validation issues, and implement improvements. The generated changes were reviewed and tested independently before being committed to GitHub.
+
+
+### CodeZero Development Evidence
+
+The following screenshots document the AI-assisted development activities performed using CodeZero AI IDE.
+
+#### 1. Project Architecture Analysis
+![CodeZero Architecture](screenshots/codezero-architecture.png)
+
+#### 2. Backend Validation Review
+![CodeZero Validation Review](screenshots/codezero-validation-review.png)
+
+#### 3. Batch Quantity Validation
+![CodeZero Quantity Validation](screenshots/codezero-quantity.png)
+
+#### 4. Duplicate Record Handling
+![CodeZero Duplicate Handling](screenshots/codezero-duplicate.png)
+
+#### 5. ObjectId and Date Validation
+![CodeZero ObjectId and Date Validation](screenshots/codezero-objectid-date.png)
